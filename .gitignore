@@ -17,3 +17,7 @@ bin/
 *.local
 .env
 config.json
+
+# 视频产物（用 promo/make_video.py 本地生成）
+*.mp4
+build/

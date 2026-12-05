@@ -74,6 +74,9 @@ open ~/Applications/tModLoader.app
 │   ├── build-mod.sh          #   用 tML CLI 编译模组到 Mods/
 │   ├── patch-native-rpath.sh #   修复新版包的 LC_RPATH 缺陷
 │   └── check-env.sh          #   验收：身份 / 全屏 / 日志
+├── promo/
+│   ├── make_video.py         #   抖音竖屏介绍视频的程序化生成脚本
+│   └── poster.jpg            #   视频封面
 ├── docs/
 │   ├── 01-为什么需要它.md
 │   ├── 02-封装成-app.md
@@ -143,6 +146,19 @@ $ lsappinfo info -only bundlepath <游戏pid>
 - tModLoader：1.4.4.x（preview/stable 均可）。模组源码针对 1.4.4 的 API 编写，换大版本需要跟着改钩子。
 - .NET：8.0（`tModLoader.runtimeconfig.json` 要求的版本；启动器优先用 `~/.dotnet` 下的原生 arm64 运行时，避免被 Rosetta 拉成 x86_64）。
 - 编译启动器时若你的 Command Line Tools 是 macOS 27 SDK，链接会报 `tapi error: malformed file`（`arm64e.x1` 新架构），`build-app.sh` 会自动回退到机器上其它可用 SDK。
+
+## 宣传视频
+
+<p align="center"><img src="promo/poster.jpg" width="360" alt="介绍视频封面"></p>
+
+抖音竖屏版（1080×1920 / 30fps / 72s）由 [`promo/make_video.py`](promo/make_video.py) 程序化生成：画面全部用 PIL 绘制（渐变背景 + 樱花瓣 + 伪二次元小人 + 图解 + 终端样式），配音走 macOS 自带的 `say`，BGM 用 numpy 合成。
+
+```bash
+pip install pillow numpy qrcode
+OUT_DIR=./build python3 promo/make_video.py     # 产出 build/tml-promo/tmodloader-macos-kit.mp4
+```
+
+> 音色名必须写全：`"Flo (中文（中国大陆）)"`。只写 `Flo` 会回退成英文音色，中文念不出来（会得到一个 0.8 秒的空音频）。
 
 ## 许可
 
