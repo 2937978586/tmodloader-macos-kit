@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+*.swp
+
+# 构建产物
+*.o
+*.dylib
+*.tmod
+*.zip
+build/
+obj/
+bin/
+
+# 本地/私密
+*.bak
+*.local
+.env
+config.json

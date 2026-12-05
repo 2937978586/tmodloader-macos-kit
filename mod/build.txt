@@ -1,0 +1,5 @@
+author = cumin
+version = 2.4.0
+displayName = Mac IME Fix
+side = Client
+description = 修复 macOS 上 tModLoader 与中文输入法冲突：游戏态摘掉 FNA 的文本输入 responder，按键直通（WASD 不再被输入法吃掉、不弹候选窗）；聊天/告示牌/箱子改名/菜单里的角色名·世界名·搜索框自动挂回，中文正常打。用游戏自己的 PlayerInput.WritingText 判定，带 400ms 粘滞防抖。不切换、不修改你的输入法。
